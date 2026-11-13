@@ -18,3 +18,19 @@
     - doesn't actually mean that Rust is slower in this case, just has a larger startup cost 
     - this larger cost guarantees better overflow protection
 - GOAL NEXT WEEK: set up Rust on ESP32!!
+
+# Week 7
+- Ran a simple LED test C program on Feather (using Arduino IDE)
+  - ran similar test with Rust bare metal (with some help from AI)
+    use following commands to run: 
+    `source ~/export-esp.sh` 
+    `cargo build --release`
+    ```
+    espflash flash --monitor --chip esp32s3 \         
+    --port /dev/cu.[insert port] \
+    target/xtensa-esp32s3-none-elf/release/rust_feather
+    ```
+- Running bare metal -> no OS
+- Using Espressif -> uses FreeRTOS
+- ^Would there be a difference in the evaluation between these two?
+
