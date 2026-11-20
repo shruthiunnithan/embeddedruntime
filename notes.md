@@ -34,3 +34,11 @@
 - Using Espressif -> uses FreeRTOS
 - ^Would there be a difference in the evaluation between these two?
 
+# Week 8
+- Runtime in Embedded Systems?
+  - Language: startup runtime to initialize stack pointer, zero out memory, flash RAM, set up interrupt vector table
+  - Concurrency/Execution: RTOS runtime, async runtime
+- Ensuring a good comparison
+  - Going to run same loaded program (stressing CPU and peripherals) on both 
+  - For Rust, do both bare-metal! (can try Espressif to make comparisons)
+  - Make on chip measurements (refer to research with RaspberryPis)
