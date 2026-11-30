@@ -1,0 +1,1 @@
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/rust_rtos_feather: /Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/build.rs /Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/src/bin/main.rs /Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/src/lib.rs

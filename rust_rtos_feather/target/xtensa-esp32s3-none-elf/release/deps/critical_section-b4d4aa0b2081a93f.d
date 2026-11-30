@@ -1,0 +1,9 @@
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/critical_section-b4d4aa0b2081a93f.d: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/mutex.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/../README.md
+
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/libcritical_section-b4d4aa0b2081a93f.rlib: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/mutex.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/../README.md
+
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/libcritical_section-b4d4aa0b2081a93f.rmeta: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/mutex.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/../README.md
+
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/lib.rs:
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/mutex.rs:
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/critical-section-1.2.0/src/../README.md:

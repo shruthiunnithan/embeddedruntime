@@ -1,0 +1,9 @@
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/embassy_usb_driver-f3277dbeec0b0f50.d: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/host.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/../README.md
+
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/libembassy_usb_driver-f3277dbeec0b0f50.rlib: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/host.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/../README.md
+
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/libembassy_usb_driver-f3277dbeec0b0f50.rmeta: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/host.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/../README.md
+
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/lib.rs:
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/host.rs:
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-usb-driver-0.2.2/src/../README.md:

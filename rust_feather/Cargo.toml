@@ -8,6 +8,10 @@ version      = "0.1.0"
 name = "rust_feather"
 path = "./src/bin/main.rs"
 
+[[bin]]
+name = "matmul"
+path = "./src/bin/matmul.rs"
+
 [dependencies]
 esp-hal = { version = "~1.2.2", features = ["esp32s3"] }
 

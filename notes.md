@@ -13,8 +13,8 @@
   - Unlike C, uses LLVM as primary backend for compiling
   - Not always faster than C (strengths: aliasing, monomorphization, iterators)
 - Comparing perfomance of a simple program in both C and Rust (with help of AI)
-    ![C](./guessing_game/c.png)
-    ![Rust](./guessing_game/rust.png)
+    ![C](./learning_rust/guessing_game/c.png)
+    ![Rust](./learning_rust/guessing_game/rust.png)
     - doesn't actually mean that Rust is slower in this case, just has a larger startup cost 
     - this larger cost guarantees better overflow protection
 - GOAL NEXT WEEK: set up Rust on ESP32!!
@@ -42,3 +42,15 @@
   - Going to run same loaded program (stressing CPU and peripherals) on both 
   - For Rust, do both bare-metal! (can try Espressif to make comparisons)
   - Make on chip measurements (refer to research with RaspberryPis)
+
+# Week 9
+- Evaluation : Matrix Multiplication 
+  - Run 32 x 32 matrix on C, Rust (bare-metal and RTOS)
+  - Python script to visualize results and examine summary stats
+- C still dominates in speed, though several jitter cycles (due to disabling and enabling interrupts)
+  - But what about memory? Is speed the only metric we should care about?
+- Rust: bare-metal outperforms RTOS
+  - No jitter for either, but bare-metal is faster (no context-switching)
+  - Any application where RTOS is better suited?
+- C FreeRTOS vs. Rust RTOS
+- What other metrics can shed more light on this evalution? 

@@ -1,0 +1,239 @@
+Chip type:         esp32s3 (revision v0.2)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi, BLE, Embedded Flash
+MAC address:       d0:cf:13:0a:e5:24
+App/part. size:    86,352/4,128,768 bytes, 2.09%
+Commands:
+    CTRL+R    Reset chip
+    CTRL+C    Exit
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378180
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fce2820,len:0x13b0
+load:0x403c8700,len:0xd74
+load:0x403cb700,len:0x2ef8
+entry 0x403c88f4
+I (26) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot.esp32s3: Boot SPI Speed : 40MHz
+I (28) boot.esp32s3: SPI Mode       : DIO
+I (31) boot.esp32s3: SPI Flash Size : 4MB
+I (35) boot: Partition Table:
+I (38) boot: ## Label            Usage          Type ST Offset   Length
+I (44) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (57) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (64) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=0076ch (  1900) map
+I (72) esp_image: segment 1: paddr=00010794 vaddr=3fc8a3c0 size=00ae0h (  2784) load
+I (79) esp_image: segment 2: paddr=0001127c vaddr=40378000 size=023bch (  9148) load
+I (89) esp_image: segment 3: paddr=00013640 vaddr=00000000 size=0c9d8h ( 51672) 
+I (106) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=05108h ( 20744) map
+I (113) boot: Loaded app from partition at offset 0x10000
+# lang=rust_rtos,matrix_n=32,iters=200,checksum=3963396096,heartbeats=2165
+lang,iter,cycles
+rust_rtos,0,437843
+rust_rtos,1,436801
+rust_rtos,2,436801
+rust_rtos,3,436801
+rust_rtos,4,436801
+rust_rtos,5,436801
+rust_rtos,6,436801
+rust_rtos,7,436801
+rust_rtos,8,436801
+rust_rtos,9,436801
+rust_rtos,10,436801
+rust_rtos,11,436801
+rust_rtos,12,436801
+rust_rtos,13,436801
+rust_rtos,14,436801
+rust_rtos,15,436801
+rust_rtos,16,436801
+rust_rtos,17,436801
+rust_rtos,18,436801
+rust_rtos,19,436801
+rust_rtos,20,436801
+rust_rtos,21,436801
+rust_rtos,22,436801
+rust_rtos,23,436801
+rust_rtos,24,436801
+rust_rtos,25,436801
+rust_rtos,26,436801
+rust_rtos,27,436801
+rust_rtos,28,436801
+rust_rtos,29,436801
+rust_rtos,30,436801
+rust_rtos,31,436801
+rust_rtos,32,436801
+rust_rtos,33,436801
+rust_rtos,34,436801
+rust_rtos,35,436801
+rust_rtos,36,436801
+rust_rtos,37,436801
+rust_rtos,38,436801
+rust_rtos,39,436801
+rust_rtos,40,436801
+rust_rtos,41,436801
+rust_rtos,42,436801
+rust_rtos,43,436801
+rust_rtos,44,436801
+rust_rtos,45,436801
+rust_rtos,46,436801
+rust_rtos,47,436801
+rust_rtos,48,436801
+rust_rtos,49,436801
+rust_rtos,50,436801
+rust_rtos,51,436801
+rust_rtos,52,436801
+rust_rtos,53,436801
+rust_rtos,54,436801
+rust_rtos,55,436801
+rust_rtos,56,436801
+rust_rtos,57,436801
+rust_rtos,58,436801
+rust_rtos,59,436801
+rust_rtos,60,436801
+rust_rtos,61,436801
+rust_rtos,62,436801
+rust_rtos,63,436801
+rust_rtos,64,436801
+rust_rtos,65,436801
+rust_rtos,66,436801
+rust_rtos,67,436801
+rust_rtos,68,436801
+rust_rtos,69,436801
+rust_rtos,70,436801
+rust_rtos,71,436801
+rust_rtos,72,436801
+rust_rtos,73,436801
+rust_rtos,74,436801
+rust_rtos,75,436801
+rust_rtos,76,436801
+rust_rtos,77,436801
+rust_rtos,78,436801
+rust_rtos,79,436801
+rust_rtos,80,436801
+rust_rtos,81,436801
+rust_rtos,82,436801
+rust_rtos,83,436801
+rust_rtos,84,436801
+rust_rtos,85,436801
+rust_rtos,86,436801
+rust_rtos,87,436801
+rust_rtos,88,436801
+rust_rtos,89,436801
+rust_rtos,90,436801
+rust_rtos,91,436801
+rust_rtos,92,436801
+rust_rtos,93,436801
+rust_rtos,94,436801
+rust_rtos,95,436801
+rust_rtos,96,436801
+rust_rtos,97,436801
+rust_rtos,98,436801
+rust_rtos,99,436801
+rust_rtos,100,436801
+rust_rtos,101,436801
+rust_rtos,102,436801
+rust_rtos,103,436801
+rust_rtos,104,436801
+rust_rtos,105,436801
+rust_rtos,106,436801
+rust_rtos,107,436801
+rust_rtos,108,436801
+rust_rtos,109,436801
+rust_rtos,110,436801
+rust_rtos,111,436801
+rust_rtos,112,436801
+rust_rtos,113,436801
+rust_rtos,114,436801
+rust_rtos,115,436801
+rust_rtos,116,436801
+rust_rtos,117,436801
+rust_rtos,118,436801
+rust_rtos,119,436801
+rust_rtos,120,436801
+rust_rtos,121,436801
+rust_rtos,122,436801
+rust_rtos,123,436801
+rust_rtos,124,436801
+rust_rtos,125,436801
+rust_rtos,126,436801
+rust_rtos,127,436801
+rust_rtos,128,436801
+rust_rtos,129,436801
+rust_rtos,130,436801
+rust_rtos,131,436801
+rust_rtos,132,436801
+rust_rtos,133,436801
+rust_rtos,134,436801
+rust_rtos,135,436801
+rust_rtos,136,436801
+rust_rtos,137,436801
+rust_rtos,138,436801
+rust_rtos,139,436801
+rust_rtos,140,436801
+rust_rtos,141,436801
+rust_rtos,142,436801
+rust_rtos,143,436801
+rust_rtos,144,436801
+rust_rtos,145,436801
+rust_rtos,146,436801
+rust_rtos,147,436801
+rust_rtos,148,436801
+rust_rtos,149,436801
+rust_rtos,150,436801
+rust_rtos,151,436801
+rust_rtos,152,436801
+rust_rtos,153,436801
+rust_rtos,154,436801
+rust_rtos,155,436801
+rust_rtos,156,436801
+rust_rtos,157,436801
+rust_rtos,158,436801
+rust_rtos,159,436801
+rust_rtos,160,436801
+rust_rtos,161,436801
+rust_rtos,162,436801
+rust_rtos,163,436801
+rust_rtos,164,436801
+rust_rtos,165,436801
+rust_rtos,166,436801
+rust_rtos,167,436801
+rust_rtos,168,436801
+rust_rtos,169,436801
+rust_rtos,170,436801
+rust_rtos,171,436801
+rust_rtos,172,436801
+rust_rtos,173,436801
+rust_rtos,174,436801
+rust_rtos,175,436801
+rust_rtos,176,436801
+rust_rtos,177,436801
+rust_rtos,178,436801
+rust_rtos,179,436801
+rust_rtos,180,436801
+rust_rtos,181,436801
+rust_rtos,182,436801
+rust_rtos,183,436801
+rust_rtos,184,436801
+rust_rtos,185,436801
+rust_rtos,186,436801
+rust_rtos,187,436801
+rust_rtos,188,436801
+rust_rtos,189,436801
+rust_rtos,190,436801
+rust_rtos,191,436801
+rust_rtos,192,436801
+rust_rtos,193,436801
+rust_rtos,194,436801
+rust_rtos,195,436801
+rust_rtos,196,436801
+rust_rtos,197,436801
+rust_rtos,198,436801
+rust_rtos,199,436801
+# DONE

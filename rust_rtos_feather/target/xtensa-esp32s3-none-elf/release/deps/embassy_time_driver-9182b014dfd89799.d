@@ -1,0 +1,9 @@
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/embassy_time_driver-9182b014dfd89799.d: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/tick.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/../README.md
+
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/libembassy_time_driver-9182b014dfd89799.rlib: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/tick.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/../README.md
+
+/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/xtensa-esp32s3-none-elf/release/deps/libembassy_time_driver-9182b014dfd89799.rmeta: /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/lib.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/tick.rs /Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/../README.md
+
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/lib.rs:
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/tick.rs:
+/Users/shruthiunnithan/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/embassy-time-driver-0.2.2/src/../README.md:
