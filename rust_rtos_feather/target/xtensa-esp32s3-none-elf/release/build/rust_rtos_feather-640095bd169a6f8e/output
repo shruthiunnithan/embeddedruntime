@@ -1,4 +1,0 @@
-cargo:rustc-link-arg=-Wl,--error-handling-script=/Users/shruthiunnithan/cs263/embeddedruntime/rust_rtos_feather/target/release/build/rust_rtos_feather-b593e95d85300a51/build-script-build
-cargo:rerun-if-env-changed=PATH
-cargo:rerun-if-env-changed=CARGO_TARGET_XTENSA_ESP32S3_NONE_ELF_LINKER
-cargo:rustc-link-arg=-Tlinkall.x
