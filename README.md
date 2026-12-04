@@ -13,6 +13,6 @@ The overall goal for this project is to evaluate Rust and its performance and tr
 
 The objectives for this project are to learn and become familiar with Rust, run Rust programs on the ESP32-S3 board, determine how to design comparable experiments between C and Rust, and evaluate the performance of the two languages through appropriate experiments. 
 
-### Reproducing Results
+## Reproducing Results
 Follow these steps to reproduce the results from this repo!
 TODO
