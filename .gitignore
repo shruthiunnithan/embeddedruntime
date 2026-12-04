@@ -1,0 +1,9 @@
+# Cargo / Rust build artifacts
+target/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# macOS Finder metadata
+.DS_Store
