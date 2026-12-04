@@ -249,9 +249,9 @@ def main() -> None:
         nargs="*",
         type=Path,
         default=[
-            Path("rust_feather/src/newresult.txt"),
+            Path("rust_feather/matmul/src/newresult.txt"),
             Path("c_feather/matmul/newresult.txt"),
-            Path("rust_rtos_feather/result.txt"),
+            Path("rust_rtos_feather/matmul/result.txt"),
         ],
         help="Benchmark output files to parse.",
     )
