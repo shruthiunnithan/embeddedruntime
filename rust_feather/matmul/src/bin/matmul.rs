@@ -11,6 +11,7 @@ use esp_hal::{
     clock::CpuClock,
     delay::Delay,
     main,
+    time::Instant,
     usb::usb_serial_jtag::UsbSerialJtag,
 };
 
@@ -63,11 +64,20 @@ fn matrix_checksum(c: &[[u32; N]; N]) -> u32 {
 
 #[main]
 fn main() -> ! {
+    // Phase 1: Bootloader + pre-main language runtime startup (SYSTIMER ticks at 16 MHz before init)
+    let boot_us = Instant::now().duration_since_epoch().as_micros() / 16;
+
     let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
     let peripherals = esp_hal::init(config);
 
     let mut serial = UsbSerialJtag::new(peripherals.USB_DEVICE);
     let delay = Delay::new();
+
+    // Phase 2: Hardware/clock/USB initialization
+    let after_hw_us = Instant::now().duration_since_epoch().as_micros();
+    let hw_init_us = after_hw_us.saturating_sub(boot_us);
+    let rtos_init_us: u64 = 0;
+    let ready_us = after_hw_us;
 
     // Give host serial monitor time to attach after reset/flash
     delay.delay_millis(2000);
@@ -102,7 +112,10 @@ fn main() -> ! {
 
     let checksum = matrix_checksum(black_box(&c));
 
-    let _ = writeln!(serial, "# lang=rust,matrix_n={N},iters={ITERATIONS},checksum={checksum}");
+    let _ = writeln!(
+        serial,
+        "# lang=rust,matrix_n={N},iters={ITERATIONS},checksum={checksum},boot_us={boot_us},hw_init_us={hw_init_us},rtos_init_us={rtos_init_us},ready_us={ready_us}"
+    );
     let _ = writeln!(serial, "lang,iter,cycles");
     for (iter, &cycles) in cycles_log.iter().enumerate() {
         let _ = writeln!(serial, "rust,{iter},{cycles}");

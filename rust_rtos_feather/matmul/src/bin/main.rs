@@ -12,6 +12,7 @@ use embassy_executor::Spawner;
 use embassy_time::{Duration, Timer};
 use esp_hal::{
     clock::CpuClock,
+    time::Instant,
     timer::timg::TimerGroup,
     usb::usb_serial_jtag::UsbSerialJtag,
 };
@@ -76,16 +77,26 @@ async fn heartbeat_task() {
 // Main is first async function
 #[esp_rtos::main]
 async fn main(spawner: Spawner) -> ! {
+    // Phase 1: Bootloader + pre-main language/executor startup (SYSTIMER ticks at 16 MHz before init)
+    let boot_us = Instant::now().duration_since_epoch().as_micros() / 16;
+
     let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
     let peripherals = esp_hal::init(config);
 
-    // Start RTOS scheduler + Embassy time driver 
     let timg0 = TimerGroup::new(peripherals.TIMG0);
-    esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
+    let mut serial = UsbSerialJtag::new(peripherals.USB_DEVICE);
 
+    // Phase 2: Hardware/clock/timer/USB initialization
+    let after_hw_us = Instant::now().duration_since_epoch().as_micros();
+    let hw_init_us = after_hw_us.saturating_sub(boot_us);
+
+    // Phase 3: RTOS scheduler + task spawn initialization
+    esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
     spawner.spawn(heartbeat_task().expect("spawn heartbeat_task"));
 
-    let mut serial = UsbSerialJtag::new(peripherals.USB_DEVICE);
+    let after_rtos_us = Instant::now().duration_since_epoch().as_micros();
+    let rtos_init_us = after_rtos_us.saturating_sub(after_hw_us);
+    let ready_us = after_rtos_us;
 
     // Time for Serial Monitor to attach 
     Timer::after(Duration::from_millis(2000)).await;
@@ -123,7 +134,7 @@ async fn main(spawner: Spawner) -> ! {
 
     let _ = writeln!(
         serial,
-        "# lang=rust_rtos,matrix_n={N},iters={ITERATIONS},checksum={checksum},heartbeats={hb}"
+        "# lang=rust_rtos,matrix_n={N},iters={ITERATIONS},checksum={checksum},heartbeats={hb},boot_us={boot_us},hw_init_us={hw_init_us},rtos_init_us={rtos_init_us},ready_us={ready_us}"
     );
     let _ = writeln!(serial, "lang,iter,cycles");
     for (iter, &cycles) in cycles_log.iter().enumerate() {

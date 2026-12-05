@@ -14,6 +14,7 @@ from pathlib import Path
 
 DATA_ROW_RE = re.compile(r"^([A-Za-z0-9_-]+),(\d+),(\d+)$")
 APP_SIZE_RE = re.compile(r"App/part\.\s+size:\s+([\d,]+)/([\d,]+)\s+bytes")
+SKETCH_SIZE_RE = re.compile(r"Sketch uses\s+([\d,]+)\s+bytes")
 
 
 @dataclass
@@ -45,7 +46,7 @@ def parse_file(path: Path, custom_label: str | None = None) -> RunData:
                 continue
 
             if app_size is None:
-                m_size = APP_SIZE_RE.search(line)
+                m_size = APP_SIZE_RE.search(line) or SKETCH_SIZE_RE.search(line)
                 if m_size:
                     app_size = int(m_size.group(1).replace(",", ""))
 
@@ -55,7 +56,10 @@ def parse_file(path: Path, custom_label: str | None = None) -> RunData:
                     for part in body.split(","):
                         if "=" in part:
                             k, v = part.split("=", 1)
-                            meta[k.strip()] = v.strip()
+                            k_clean, v_clean = k.strip(), v.strip()
+                            meta[k_clean] = v_clean
+                            if app_size is None and k_clean == "app_size" and v_clean.isdigit():
+                                app_size = int(v_clean)
                 continue
 
             m_row = DATA_ROW_RE.match(line)
@@ -130,7 +134,7 @@ def print_report(runs: list[RunData], skip_first: bool) -> None:
     slice_desc = "Steady-state (iters 1..end)" if skip_first else "All iterations (0..end)"
     print(f"\n=== Cycle & Latency Summary: {slice_desc} ===")
     header = (
-        f"{'Lang':<8} {'N':>5} {'Iter0':>9} {'Min':>9} {'Median':>9} "
+        f"{'Lang':<9} {'N':>5} {'Flash(B)':>10} {'Iter0':>9} {'Min':>9} {'Median':>9} "
         f"{'Mean':>10} {'p95':>9} {'p99':>9} {'Max':>9} {'Jitter':>8} {'StdDev':>8} {'Med(us)':>9}"
     )
     print(header)
@@ -142,9 +146,11 @@ def print_report(runs: list[RunData], skip_first: bool) -> None:
         subset = all_cycles[1:] if skip_first and len(all_cycles) > 1 else all_cycles
         stats = summarize(subset, r.cpu_mhz)
         summaries.append((r, stats))
+        flash_str = f"{r.app_size_bytes:,}" if r.app_size_bytes is not None else "N/A"
         print(
-            f"{r.label:<8} "
+            f"{r.label:<9} "
             f"{int(stats['n']):>5} "
+            f"{flash_str:>10} "
             f"{all_cycles[0]:>9,} "
             f"{int(stats['min']):>9,} "
             f"{stats['median']:>9,.0f} "
@@ -169,6 +175,42 @@ def print_report(runs: list[RunData], skip_first: bool) -> None:
                 f"  {other_run.label} vs {base_run.label}: "
                 f"{other_run.label} is {diff_pct:+.2f}% in cycles "
                 f"({faster} is {speedup:.2f}x faster)."
+            )
+
+        sized_runs = [r for r in runs if r.app_size_bytes is not None]
+        if len(sized_runs) >= 2:
+            print("\n=== Flash Size Comparison ===")
+            base_sized = sized_runs[0]
+            assert base_sized.app_size_bytes is not None
+            for other_sized in sized_runs[1:]:
+                assert other_sized.app_size_bytes is not None
+                delta = other_sized.app_size_bytes - base_sized.app_size_bytes
+                pct = delta / base_sized.app_size_bytes * 100.0
+                ratio = other_sized.app_size_bytes / base_sized.app_size_bytes
+                print(
+                    f"  {other_sized.label} vs {base_sized.label}: "
+                    f"{other_sized.app_size_bytes:,} B vs {base_sized.app_size_bytes:,} B "
+                    f"({delta:+,} B, {pct:+.2f}%, {ratio:.2f}x size)."
+                )
+
+    startup_runs = [r for r in runs if "ready_us" in r.meta or "boot_us" in r.meta]
+    if startup_runs:
+        def _fmt_us(val: str | None) -> str:
+            if val is None:
+                return "N/A"
+            return f"{int(val):,}" if val.isdigit() else val
+
+        print("\n=== Startup Overhead Breakdown (us since reset) ===")
+        s_header = f"{'Lang':<9} {'Boot+PreMain(us)':>18} {'HW Init(us)':>13} {'RTOS Init(us)':>15} {'Total Ready(us)':>17}"
+        print(s_header)
+        print("-" * len(s_header))
+        for r in startup_runs:
+            print(
+                f"{r.label:<9} "
+                f"{_fmt_us(r.meta.get('boot_us')):>18} "
+                f"{_fmt_us(r.meta.get('hw_init_us')):>13} "
+                f"{_fmt_us(r.meta.get('rtos_init_us')):>15} "
+                f"{_fmt_us(r.meta.get('ready_us')):>17}"
             )
 
 
@@ -249,9 +291,9 @@ def main() -> None:
         nargs="*",
         type=Path,
         default=[
-            Path("rust_feather/matmul/src/newresult.txt"),
-            Path("c_feather/matmul/newresult.txt"),
-            Path("rust_rtos_feather/matmul/result.txt"),
+            Path("rust_feather/matmul/src/newr.txt"),
+            Path("c_feather/matmul/newr.txt"),
+            Path("rust_rtos_feather/matmul/newr.txt"),
         ],
         help="Benchmark output files to parse.",
     )

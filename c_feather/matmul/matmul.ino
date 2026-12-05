@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <esp_timer.h>
 #include <stdint.h>
 
 //AI assistance used to make this code comparable to the Rust version of the same benchmark.
@@ -55,8 +56,16 @@ uint32_t matrix_checksum(const uint32_t c[N][N]) {
 }
 
 void setup() {
+    // Phase 1: Bootloader + C runtime + ESP-IDF hardware + FreeRTOS SMP init (all run before setup())
+    int64_t boot_us = esp_timer_get_time();
+
     Serial.begin(115200);
-    
+
+    // Phase 2: Sketch serial initialization inside setup()
+    int64_t after_hw_us = esp_timer_get_time();
+    int64_t hw_init_us = after_hw_us - boot_us;
+    int64_t ready_us = after_hw_us;
+
     delay(2000);
 
     for (int i = 0; i < N; i++) {
@@ -90,9 +99,11 @@ void setup() {
     uint32_t checksum = matrix_checksum(mat_c);
 
     
-    Serial.printf("# lang=c,cpu_mhz=%lu,matrix_n=%d,iters=%d,checksum=%lu\n",
-                  (unsigned long)getCpuFrequencyMhz(), N, ITERATIONS,
-                  (unsigned long)checksum);
+    Serial.printf(
+        "# lang=c,cpu_mhz=%lu,matrix_n=%d,iters=%d,checksum=%lu,app_size=%lu,boot_us=%lld,hw_init_us=%lld,rtos_init_us=pre_setup,ready_us=%lld\n",
+        (unsigned long)getCpuFrequencyMhz(), N, ITERATIONS,
+        (unsigned long)checksum, (unsigned long)ESP.getSketchSize(),
+        (long long)boot_us, (long long)hw_init_us, (long long)ready_us);
     Serial.println("lang,iter,cycles");
     for (int iter = 0; iter < ITERATIONS; iter++) {
         Serial.printf("c,%d,%lu\n", iter, (unsigned long)cycles_log[iter]);
